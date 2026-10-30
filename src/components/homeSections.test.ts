@@ -10,6 +10,11 @@ describe('HomeLeadForm', () => {
     expect(src).toContain('buildLeadFormData');
     expect(src).not.toMatch(/INTERESTS|lead-interest|lead-company/);
   });
+  it('tells the visitor when a whitespace-only problem or e-mail cannot be sent', () => {
+    expect(src).toMatch(/if \(!isLeadSendable\(formData\)\) \{\s*setStatus\('invalid'\);\s*return;\s*\}/);
+    expect(src).toContain("status === 'invalid'");
+    expect(src).toContain('FORM.invalidText');
+  });
 });
 
 describe('HeroSection', () => {

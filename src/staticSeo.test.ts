@@ -37,6 +37,16 @@ describe('index.html', () => {
   });
 });
 
+describe('site.webmanifest', () => {
+  const manifest = JSON.parse(readFileSync('public/site.webmanifest', 'utf8'));
+  it('carries the IT solutions identity, not the automation one', () => {
+    expect(manifest.short_name).toBe('automatizacijas.lv');
+    expect(manifest.description).toBe(META.orgDescription);
+    expect(manifest.name).toMatch(/IT risinājumi/);
+    expect(JSON.stringify(manifest)).not.toMatch(/AI Automatizācija|AI automatizācijas|AI Risinājumi/);
+  });
+});
+
 describe('Index.tsx metadata', () => {
   const src = readFileSync('src/pages/Index.tsx', 'utf8');
   it('reads every title, description and entity text from the copy module', () => {

@@ -4,7 +4,7 @@ import { browserAttribution } from '@/lib/attribution';
 import { FORM } from '@/content/homeCopy';
 import { LEAD_FORM_ENDPOINT, buildLeadFormData, isLeadSendable, thanksText } from '@/lib/leadForm';
 
-type Status = 'idle' | 'sending' | 'sent' | 'error';
+type Status = 'idle' | 'sending' | 'sent' | 'error' | 'invalid';
 
 const HomeLeadForm = () => {
   const [formData, setFormData] = useState({ problem: '', email: '', name: '' });
@@ -12,11 +12,17 @@ const HomeLeadForm = () => {
 
   const update = (field: keyof typeof formData) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => setFormData((data) => ({ ...data, [field]: e.target.value }));
+  ) => {
+    setFormData((data) => ({ ...data, [field]: e.target.value }));
+    setStatus((s) => (s === 'invalid' ? 'idle' : s));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!isLeadSendable(formData)) return;
+    if (!isLeadSendable(formData)) {
+      setStatus('invalid');
+      return;
+    }
     setStatus('sending');
 
     const attribution = browserAttribution();
@@ -125,6 +131,12 @@ const HomeLeadForm = () => {
                 <button type="submit" disabled={status === 'sending'} className="btn btn-solid w-full sm:w-auto disabled:opacity-60">
                   {status === 'sending' ? FORM.sending : FORM.submit}
                 </button>
+
+                {status === 'invalid' && (
+                  <p role="alert" className="mt-4 mb-0 text-destructive">
+                    {FORM.invalidText}
+                  </p>
+                )}
 
                 {status === 'error' && (
                   <p role="alert" className="mt-4 mb-0 text-destructive">

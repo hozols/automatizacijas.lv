@@ -52,6 +52,7 @@ export const FORM = {
   errorText:
     'Pieteikums netika nosūtīts. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz vai rakstiet uz info@automatizacijas.lv.',
   successTitle: 'Pieteikums saņemts',
+  invalidText: 'Aprakstiet problēmu un norādiet e-pastu.',
 } as const;
 
 export const EXAMPLES = {

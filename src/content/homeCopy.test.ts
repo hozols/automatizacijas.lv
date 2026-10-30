@@ -29,6 +29,9 @@ describe('homeCopy', () => {
       expect(s).not.toMatch(/[%€]|stundas nedēļā|\d+\s*(dien|nedēļ|mēnes|min)/i);
     }
   });
+  it('has a message for a form that cannot be sent', () => {
+    expect(FORM.invalidText).toBe('Aprakstiet problēmu un norādiet e-pastu.');
+  });
   it('keeps metadata inside search limits and the FAQ at five questions', () => {
     expect(META.title.length).toBeLessThanOrEqual(60);
     expect(META.description.length).toBeLessThanOrEqual(155);
