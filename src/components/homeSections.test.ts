@@ -52,3 +52,30 @@ describe('HomeServices (examples)', () => {
     expect(src).not.toMatch(/chatbotu-izstrade|band-ink|ObjectVignette/);
   });
 });
+
+describe('home page order', () => {
+  const src = read('src/pages/Index.tsx');
+  const order = [...src.matchAll(/<(Hero|Home)(\w*) \/>/g)].map((m) => m[1] + m[2]);
+  it('is hero, problems, steps, form, examples, then the kept sections', () => {
+    expect(order).toEqual([
+      'HeroSection', 'HomeProblems', 'HomeProcess', 'HomeLeadForm', 'HomeServices',
+      'HomeBlueprint', 'HomeCases', 'HomeWhy', 'HomeIndustries', 'HomeClients', 'HomeFAQ',
+    ]);
+  });
+});
+
+describe('menu and footer', () => {
+  it('keeps every service route, with chatbots last', () => {
+    // read as text: importing MenuOverlay.tsx would pull React Router and analytics into the node test
+    const block = read('src/components/MenuOverlay.tsx').match(/export const SERVICE_ROUTES = \[([\s\S]*?)\];/)![1];
+    const to = [...block.matchAll(/to: '([^']+)'/g)].map((m) => m[1]);
+    expect([...to].sort()).toEqual([
+      '/ai-darbinieki', '/ai-platformu-izstrade', '/chatbotu-izstrade', '/datu-analize',
+      '/dokumentu-automatizacija', '/gramatvedibas-automatizacija', '/majaslapu-izstrade', '/procesu-automatizacija',
+    ]);
+    expect(to[to.length - 1]).toBe('/chatbotu-izstrade');
+  });
+  it('footer tagline comes from the copy module', () => {
+    expect(read('src/components/Footer.tsx')).toContain('FOOTER_TAGLINE');
+  });
+});

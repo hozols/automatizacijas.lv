@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useCookies } from '@/contexts/CookieContext';
 import { INDUSTRY_ROUTES, MAIN_ROUTES, MORE_ROUTES, SERVICE_ROUTES } from './MenuOverlay';
+import { FOOTER_TAGLINE } from '@/content/homeCopy';
 
 /* The obsidian footer: every route as a plain link, credits, nothing decorative. */
 const footerLink = 'text-smoke no-underline transition-colors hover:text-ink-foreground';
@@ -34,7 +35,7 @@ const Footer = () => {
               automatizacijas.lv
             </Link>
             <p className="m-0 mt-5 max-w-[24em] text-ink-muted">
-              AI automatizācija uzņēmumiem Latvijā. Rīga.
+              {FOOTER_TAGLINE}
             </p>
             <p className="m-0 mt-6 text-[0.9375rem] leading-loose">
               <a href="tel:+37120015830" className={footerLink}>

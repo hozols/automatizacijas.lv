@@ -4,6 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import HeroSection from '@/components/hero/HeroSection';
 import HomeClients from '@/components/HomeClients';
+import HomeProblems from '@/components/HomeProblems';
 import HomeBlueprint from '@/components/HomeBlueprint';
 import HomeServices from '@/components/HomeServices';
 import HomeCases from '@/components/HomeCases';
@@ -126,14 +127,15 @@ const Index = () => {
         <Header />
         <main className="flex-1">
           <HeroSection />
+          <HomeProblems />
+          <HomeProcess />
+          <HomeLeadForm />
           <HomeServices />
           <HomeBlueprint />
           <HomeCases />
           <HomeWhy />
           <HomeIndustries />
-          <HomeProcess />
           <HomeClients />
-          <HomeLeadForm />
           <HomeFAQ />
         </main>
         <Footer />
