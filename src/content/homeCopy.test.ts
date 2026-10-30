@@ -1,0 +1,37 @@
+import { describe, it, expect } from 'vitest';
+import { HERO, PROBLEMS, STEPS, FORM, EXAMPLES, FAQ, META, FOOTER_TAGLINE } from './homeCopy';
+
+const strings = (v: unknown): string[] =>
+  typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : [];
+const ALL = strings({ HERO, PROBLEMS, STEPS, FORM, EXAMPLES, FAQ, META, FOOTER_TAGLINE });
+
+describe('homeCopy', () => {
+  it('hero says what the owner approved', () => {
+    expect(HERO.label).toBe('IT risinājumi uzņēmumiem');
+    expect(HERO.title).toBe('Atnesiet problēmu. Mēs uzbūvējam risinājumu.');
+    expect(HERO.primaryCta).toBe('Aprakstīt problēmu');
+    expect(HERO.secondaryCta).toBe('Paveiktie darbi');
+  });
+  it('has four problem rows and the catch-all row', () => {
+    expect(PROBLEMS.rows.map((r) => r.solution)).toEqual(['AI datu analīzi', 'automatizāciju', 'pielāgotu rīku', 'platformu']);
+    expect(PROBLEMS.lastRow).toBe('Nekas no šī neder? Aprakstiet savu, un mēs pateiksim, kas tai der.');
+  });
+  it('has three steps and the three lead examples in order', () => {
+    expect(STEPS.items).toHaveLength(3);
+    expect(EXAMPLES.rows.map((r) => r.title)).toEqual(['Pielāgoti biznesa rīki', 'Platformu izstrāde', 'AI datu analīze']);
+    expect(EXAMPLES.rows[0].to).toBe('#konsultacija');
+  });
+  it('follows the copy rules', () => {
+    for (const s of ALL) {
+      expect(s).not.toMatch(/—/);
+      expect(s).not.toMatch(/\p{Extended_Pictographic}/u);
+      expect(s).not.toMatch(/Uzzināt vairāk/);
+      expect(s).not.toMatch(/[%€]|stundas nedēļā|\d+\s*(dien|nedēļ|mēnes|min)/i);
+    }
+  });
+  it('keeps metadata inside search limits and the FAQ at five questions', () => {
+    expect(META.title.length).toBeLessThanOrEqual(60);
+    expect(META.description.length).toBeLessThanOrEqual(155);
+    expect(FAQ).toHaveLength(5);
+  });
+});
