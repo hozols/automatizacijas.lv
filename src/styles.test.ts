@@ -65,11 +65,11 @@ describe('chrome', () => {
 });
 
 describe('rooms', () => {
-  it('cases are flat cards, why is a sand panel, process is forest, no italics', () => {
+  it('cases are flat cards, why is a sand panel, process is a soft mist band, no italics', () => {
     expect(read('src/components/HomeCases.tsx')).toContain('sheet');
     expect(read('src/components/HomeCases.tsx')).not.toContain('italic');
     expect(read('src/components/HomeWhy.tsx')).toContain('panel-sand');
-    expect(read('src/components/HomeProcess.tsx')).toContain('bg-forest');
+    expect(read('src/components/HomeProcess.tsx')).toContain('bg-card');
     expect(read('src/components/HomeBlueprint.tsx')).toContain('case-card');
     expect(read('src/components/HomeBlueprint.tsx')).not.toMatch(/notched-card|Scroll</);
     expect(css()).toMatch(/\.band-ink \.sheet \.btn-solid/);

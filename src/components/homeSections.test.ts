@@ -33,3 +33,13 @@ describe('HomeProblems', () => {
     expect(src).not.toMatch(/font-bold|font-semibold|text-center/);
   });
 });
+
+describe('HomeProcess', () => {
+  const src = read('src/components/HomeProcess.tsx');
+  it('is the three-step soft mist band with no delivery times', () => {
+    expect(src).toContain('STEPS.items');
+    expect(src).toContain('bg-card');
+    expect(src).not.toMatch(/bg-forest|čatbots|2-6|1-2/);
+    expect(src).toContain('#konsultacija');
+  });
+});
