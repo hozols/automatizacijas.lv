@@ -11,3 +11,13 @@ describe('HomeLeadForm', () => {
     expect(src).not.toMatch(/INTERESTS|lead-interest|lead-company/);
   });
 });
+
+describe('HeroSection', () => {
+  const src = read('src/components/hero/HeroSection.tsx');
+  it('uses the approved copy and points the main button at the form', () => {
+    expect(src).toContain('HERO.title');
+    expect(src).toContain('href="#konsultacija"');
+    expect(src).toContain('HERO_LINES[0]');
+    expect(src).not.toMatch(/Kleen1|AI automatizācija uzņēmumiem/);
+  });
+});

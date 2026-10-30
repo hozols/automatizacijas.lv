@@ -2,6 +2,8 @@ import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 
 import { Link } from 'react-router-dom';
 import { trackCTAClick } from '@/lib/analytics';
 import { useHeroMode } from './useHeroMode';
+import { HERO_LINES } from './typingMachine';
+import { HERO } from '@/content/homeCopy';
 import { usePinnedProgress } from '@/components/motion/usePinnedProgress';
 import Wordmark from './Wordmark';
 
@@ -9,7 +11,8 @@ const TypewriterScene = lazy(() => import('./TypewriterScene'));
 
 const IMAGE_SRC = '/images/hero-typewriter.webp';
 const IMAGE_SRC_600 = '/images/hero-typewriter-600.webp';
-const IMAGE_ALT = 'Rakstāmmašīna, kas raksta: rēķini apstrādāti';
+/* The fallback image has the first typed line baked in; the alt text follows it. */
+const IMAGE_ALT = `Rakstāmmašīna, kas raksta: ${HERO_LINES[0].replace(/\.$/, '').toLowerCase()}`;
 const PIN_MIN_WIDTH = 1024;
 
 /* A failed chunk or GLB load must not take the page down: report and show the image. */
@@ -117,17 +120,15 @@ const HeroSection = () => {
     <section ref={wrapper} className="hero-wrap" data-hero-progress="0.0">
       <div ref={stage} className="hero-stage band-ink">
         <div className="hero-cluster wrap">
-          <p className="label m-0 text-smoke">AI automatizācija uzņēmumiem</p>
-          <h1 className="display-1 m-0 mt-5 max-w-[14em]">Darbi, kas birojā atkārtojas, izdarīti paši.</h1>
-          <p className="m-0 mt-5 text-ink-muted">
-            <span className="text-ink-foreground">Kleen1</span> · līgums no 20 minūtēm līdz 3
-          </p>
+          <p className="label m-0 text-smoke">{HERO.label}</p>
+          <h1 className="display-1 m-0 mt-5 max-w-[14em]">{HERO.title}</h1>
+          <p className="m-0 mt-5 max-w-[34em] text-ink-muted">{HERO.lede}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/contact" onClick={() => trackCTAClick('bezmaksas_konsultacija', 'hero')} className="btn btn-solid">
-              Pieteikt konsultāciju
-            </Link>
+            <a href="#konsultacija" onClick={() => trackCTAClick('aprakstit_problemu', 'hero')} className="btn btn-solid">
+              {HERO.primaryCta}
+            </a>
             <Link to="/portfolio" onClick={() => trackCTAClick('skatit_darbus', 'hero')} className="btn btn-line">
-              Paveiktie darbi
+              {HERO.secondaryCta}
             </Link>
           </div>
         </div>
