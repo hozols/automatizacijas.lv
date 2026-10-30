@@ -96,7 +96,6 @@ describe('objects replace the paintings', () => {
     const offenders = [...walk('src/pages'), ...walk('src/components')].filter((f) => /\/paintings\/|PAINTING_ALT|Open Access/.test(read(f)));
     expect(offenders).toEqual([]);
     expect(existsSync('public/paintings')).toBe(false);
-    expect(read('src/components/HomeServices.tsx')).toContain('ObjectVignette');
     expect(read('src/components/page/index.tsx')).toContain('ObjectVignette');
     expect(read('src/pages/Index.tsx')).toContain('HomeBlueprint');
     expect(css()).not.toMatch(/grayscale|painting-img/);

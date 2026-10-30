@@ -43,3 +43,12 @@ describe('HomeProcess', () => {
     expect(src).toContain('#konsultacija');
   });
 });
+
+describe('HomeServices (examples)', () => {
+  const src = read('src/components/HomeServices.tsx');
+  it('lists three lead examples on a white band and no longer lists chatbots', () => {
+    expect(src).toContain('EXAMPLES.rows');
+    expect(src).toContain('EXAMPLES.also');
+    expect(src).not.toMatch(/chatbotu-izstrade|band-ink|ObjectVignette/);
+  });
+});
