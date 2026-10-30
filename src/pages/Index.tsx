@@ -16,7 +16,7 @@ import HomeFAQ from '@/components/HomeFAQ';
 import Footer from '@/components/Footer';
 import PageTransition from '@/components/PageTransition';
 import { useScrollDepthTracking } from '@/hooks/useScrollDepthTracking';
-import { FAQ } from '@/content/homeCopy';
+import { FAQ, META } from '@/content/homeCopy';
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@ const organizationSchema = {
   "name": "automatizacijas.lv",
   "url": "https://automatizacijas.lv",
   "logo": "https://automatizacijas.lv/favicon.svg",
-  "description": "Profesionāli AI automatizācijas risinājumi uzņēmumiem Latvijā",
+  "description": META.orgDescription,
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Rīga",
@@ -58,7 +58,7 @@ const Index = () => {
   return (
     <PageTransition>
       <Helmet>
-        <title>AI automatizācija uzņēmumiem Latvijā | automatizacijas.lv</title>
+        <title>{META.title}</title>
         <link
           rel="preload"
           as="image"
@@ -66,23 +66,23 @@ const Index = () => {
           imageSrcSet="/images/hero-typewriter-600.webp 600w, /images/hero-typewriter.webp 1200w"
           imageSizes="(min-width: 1024px) 50vw, 100vw"
         />
-        <meta name="description" content="Rēķinu ievade, dokumentu apstrāde, atbildes klientiem: uzbūvējam AI sistēmu, kas šos darbus dara pati, un pieslēdzam to jūsu programmām." />
+        <meta name="description" content={META.description} />
         <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
         <link rel="canonical" href="https://automatizacijas.lv/" />
         <link rel="alternate" hreflang="lv" href="https://automatizacijas.lv/" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://automatizacijas.lv/" />
-        <meta property="og:title" content="AI automatizācija uzņēmumiem Latvijā | automatizacijas.lv" />
-        <meta property="og:description" content="Rēķinu ievade, dokumentu apstrāde, atbildes klientiem: uzbūvējam AI sistēmu, kas šos darbus dara pati, un pieslēdzam to jūsu programmām." />
+        <meta property="og:title" content={META.title} />
+        <meta property="og:description" content={META.description} />
         <meta property="og:image" content="https://automatizacijas.lv/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="AI Automatizācijas Pakalpojumi Latvijā" />
+        <meta property="og:image:alt" content={META.ogAlt} />
         <meta property="og:site_name" content="automatizacijas.lv" />
         <meta property="og:locale" content="lv_LV" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="AI automatizācija uzņēmumiem Latvijā" />
-        <meta name="twitter:description" content="Rēķinu ievade, dokumentu apstrāde, atbildes klientiem: uzbūvējam AI sistēmu, kas šos darbus dara pati, un pieslēdzam to jūsu programmām." />
+        <meta name="twitter:title" content={META.title} />
+        <meta name="twitter:description" content={META.description} />
         <meta name="twitter:image" content="https://automatizacijas.lv/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify(faqSchema)}</script>
         <script type="application/ld+json">{JSON.stringify(organizationSchema)}</script>
