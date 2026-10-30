@@ -64,6 +64,26 @@ describe('home page order', () => {
   });
 });
 
+describe('kept sections', () => {
+  it('has no unverified numbers on the home page', () => {
+    for (const f of ['HomeWhy', 'HomeFAQ', 'HomeProcess', 'HomeServices', 'HomeProblems']) {
+      expect(read(`src/components/${f}.tsx`)).not.toMatch(/15-25|60%|€299|stundas nedēļā/);
+    }
+    expect(read('src/pages/Index.tsx')).not.toMatch(/15-25|€299/);
+  });
+  it('shows and publishes the same FAQ list', () => {
+    const faq = read('src/components/HomeFAQ.tsx');
+    expect(faq).toContain("from '@/content/homeCopy'");
+    expect(faq).toMatch(/FAQ\.map/);
+    expect(read('src/pages/Index.tsx')).toMatch(/FAQ\.map/);
+  });
+  it('keeps the sand panel and leaves chatbots out of the why section', () => {
+    const why = read('src/components/HomeWhy.tsx');
+    expect(why).toContain('panel-sand');
+    expect(why).not.toMatch(/čatbot/i);
+  });
+});
+
 describe('menu and footer', () => {
   it('keeps every service route, with chatbots last', () => {
     // read as text: importing MenuOverlay.tsx would pull React Router and analytics into the node test
