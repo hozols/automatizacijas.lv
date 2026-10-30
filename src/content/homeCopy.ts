@@ -16,6 +16,7 @@ export const PROBLEMS = {
   label: 'Kas jums traucē?',
   aside: 'Četras situācijas, kas atkārtojas',
   title: 'Atpazīstat kaut ko no šī?',
+  solutionLabel: 'Mēs uzbūvējam',
   rows: [
     { problem: 'Dati ir izkaisīti pa Excel failiem, un neviens neredz kopainu.', solution: 'AI datu analīzi' },
     { problem: 'Komanda katru dienu ar roku pārkopē vienus un tos pašus datus no vienas sistēmas uz otru.', solution: 'automatizāciju' },

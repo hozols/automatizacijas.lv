@@ -21,3 +21,15 @@ describe('HeroSection', () => {
     expect(src).not.toMatch(/Kleen1|AI automatizācija uzņēmumiem/);
   });
 });
+
+describe('HomeProblems', () => {
+  const src = read('src/components/HomeProblems.tsx');
+  it('is an ink band of ruled rows read from the copy module', () => {
+    expect(src).toContain('PROBLEMS.rows');
+    expect(src).toContain('PROBLEMS.solutionLabel');
+    expect(src).toContain('band band-ink');
+    expect(src).toContain('border-ink-rule');
+    expect(src).toContain('href="#konsultacija"');
+    expect(src).not.toMatch(/font-bold|font-semibold|text-center/);
+  });
+});
