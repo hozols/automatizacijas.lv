@@ -1,46 +1,33 @@
 import React, { useState } from 'react';
 import { trackFormSubmission } from '@/lib/analytics';
 import { browserAttribution } from '@/lib/attribution';
-
-const FORM_ENDPOINT = 'https://formspree.io/f/xjgnzaoa';
+import { FORM } from '@/content/homeCopy';
+import { LEAD_FORM_ENDPOINT, buildLeadFormData, isLeadSendable, thanksText } from '@/lib/leadForm';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
-const INTERESTS = [
-  { value: 'Grāmatvedības automatizācija', label: 'Grāmatvedības automatizācija' },
-  { value: 'Dokumentu apstrāde', label: 'Dokumentu apstrāde' },
-  { value: 'AI čatbots', label: 'AI čatbots' },
-  { value: 'AI platforma', label: 'AI platforma' },
-  { value: 'Datu analīze', label: 'Datu analīze' },
-  { value: 'Cits', label: 'Cits' },
-];
-
 const HomeLeadForm = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', company: '', interest: '' });
+  const [formData, setFormData] = useState({ problem: '', email: '', name: '' });
   const [status, setStatus] = useState<Status>('idle');
 
   const update = (field: keyof typeof formData) => (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => setFormData((data) => ({ ...data, [field]: e.target.value }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!isLeadSendable(formData)) return;
     setStatus('sending');
 
-    const body = new FormData();
-    body.append('name', formData.name);
-    body.append('email', formData.email);
-    body.append('company', formData.company);
-    body.append('interest', formData.interest);
-    body.append('_subject', 'Konsultācijas pieteikums no sākumlapas');
-    body.append('form_source', 'Sākumlapas forma');
-    body.append('page_url', window.location.href);
     const attribution = browserAttribution();
-    body.append('landing_page', attribution.landing_page);
-    body.append('traffic_source', `${attribution.source} / ${attribution.medium}`);
+    const body = buildLeadFormData(formData, {
+      pageUrl: window.location.href,
+      landingPage: attribution.landing_page,
+      trafficSource: `${attribution.source} / ${attribution.medium}`,
+    });
 
     try {
-      const response = await fetch(FORM_ENDPOINT, {
+      const response = await fetch(LEAD_FORM_ENDPOINT, {
         method: 'POST',
         body,
         headers: { Accept: 'application/json' },
@@ -58,12 +45,9 @@ const HomeLeadForm = () => {
     <section id="konsultacija" className="band band-ink">
       <div className="wrap grid gap-10 lg:grid-cols-12 lg:gap-14 lg:items-start">
         <div className="lg:col-span-5">
-          <p className="label m-0 text-smoke">Konsultācija</p>
-          <h2 className="display-2 m-0 mt-4">Pieteikties bezmaksas konsultācijai</h2>
-          <p className="mt-5 mb-0 text-lg text-ink-muted max-w-[26em]">
-            Pastāstiet, kurš darbs jūsu uzņēmumā aizņem visvairāk laika. Atbildēsim 24 stundu laikā un
-            pateiksim, vai un kā to var automatizēt.
-          </p>
+          <p className="label m-0 text-smoke">{FORM.label}</p>
+          <h2 className="display-2 m-0 mt-4">{FORM.title}</h2>
+          <p className="mt-5 mb-0 text-lg text-ink-muted max-w-[26em]">{FORM.text}</p>
           <p className="mt-8 mb-0 text-ink-muted">
             Var arī uzreiz zvanīt vai rakstīt:
             <br />
@@ -84,33 +68,31 @@ const HomeLeadForm = () => {
           {status === 'sent' ? (
             <div role="status" className="py-6">
               <h3 className="display-3 m-0">
-                <span className="mark">Pieteikums saņemts</span>
+                <span className="mark">{FORM.successTitle}</span>
               </h3>
-              <p className="mt-4 mb-0 text-lg">
-                Paldies, {formData.name}. Sazināsimies ar jums 24 stundu laikā uz {formData.email}.
-              </p>
+              <p className="mt-4 mb-0 text-lg">{thanksText(formData.name, formData.email)}</p>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="grid gap-6 sm:grid-cols-2">
-              <div>
-                <label htmlFor="lead-name" className="field-label">
-                  Vārds
+              <div className="sm:col-span-2">
+                <label htmlFor="lead-problem" className="field-label">
+                  {FORM.problemLabel}
                 </label>
-                <input
-                  id="lead-name"
-                  name="name"
-                  type="text"
+                <textarea
+                  id="lead-problem"
+                  name="problem"
                   required
-                  autoComplete="name"
-                  value={formData.name}
-                  onChange={update('name')}
+                  rows={4}
+                  placeholder={FORM.problemPlaceholder}
+                  value={formData.problem}
+                  onChange={update('problem')}
                   className="field"
                 />
               </div>
 
               <div>
                 <label htmlFor="lead-email" className="field-label">
-                  E-pasts
+                  {FORM.emailLabel}
                 </label>
                 <input
                   id="lead-email"
@@ -125,50 +107,28 @@ const HomeLeadForm = () => {
               </div>
 
               <div>
-                <label htmlFor="lead-company" className="field-label">
-                  Uzņēmums <span className="font-normal text-muted-foreground">(nav obligāts)</span>
+                <label htmlFor="lead-name" className="field-label">
+                  {FORM.nameLabel} <span className="font-normal text-muted-foreground">{FORM.nameHint}</span>
                 </label>
                 <input
-                  id="lead-company"
-                  name="company"
+                  id="lead-name"
+                  name="name"
                   type="text"
-                  autoComplete="organization"
-                  value={formData.company}
-                  onChange={update('company')}
+                  autoComplete="name"
+                  value={formData.name}
+                  onChange={update('name')}
                   className="field"
                 />
               </div>
 
-              <div>
-                <label htmlFor="lead-interest" className="field-label">
-                  Kas jūs interesē?
-                </label>
-                <select
-                  id="lead-interest"
-                  name="interest"
-                  required
-                  value={formData.interest}
-                  onChange={update('interest')}
-                  className="field"
-                >
-                  <option value="">Izvēlieties</option>
-                  {INTERESTS.map((option) => (
-                    <option key={option.value} value={option.value}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
               <div className="sm:col-span-2">
                 <button type="submit" disabled={status === 'sending'} className="btn btn-solid w-full sm:w-auto disabled:opacity-60">
-                  {status === 'sending' ? 'Sūta pieteikumu' : 'Nosūtīt pieteikumu'}
+                  {status === 'sending' ? FORM.sending : FORM.submit}
                 </button>
 
                 {status === 'error' && (
                   <p role="alert" className="mt-4 mb-0 text-destructive">
-                    Pieteikums netika nosūtīts. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz vai rakstiet
-                    uz info@automatizacijas.lv.
+                    {FORM.errorText}
                   </p>
                 )}
               </div>
