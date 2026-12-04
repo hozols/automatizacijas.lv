@@ -11,8 +11,9 @@ import HomeCases from '@/components/HomeCases';
 import HomeWhy from '@/components/HomeWhy';
 import HomeProcess from '@/components/HomeProcess';
 import HomeIndustries from '@/components/HomeIndustries';
-import HomeLeadForm from '@/components/HomeLeadForm';
+import LeadForm from '@/components/LeadForm';
 import HomeFAQ from '@/components/HomeFAQ';
+import HomeFinalCta from '@/components/HomeFinalCta';
 import Footer from '@/components/Footer';
 import PageTransition from '@/components/PageTransition';
 import { useScrollDepthTracking } from '@/hooks/useScrollDepthTracking';
@@ -93,7 +94,7 @@ const Index = () => {
           <HeroSection />
           <HomeProblems />
           <HomeProcess />
-          <HomeLeadForm />
+          <LeadForm />
           <HomeServices />
           <HomeBlueprint />
           <HomeCases />
@@ -101,6 +102,7 @@ const Index = () => {
           <HomeIndustries />
           <HomeClients />
           <HomeFAQ />
+          <HomeFinalCta />
         </main>
         <Footer />
       </div>

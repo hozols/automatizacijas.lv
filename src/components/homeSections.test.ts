@@ -3,11 +3,16 @@ import { readFileSync } from 'node:fs';
 
 const read = (p: string) => readFileSync(p, 'utf8');
 
-describe('HomeLeadForm', () => {
-  const src = read('src/components/HomeLeadForm.tsx');
+describe('LeadForm', () => {
+  const src = read('src/components/LeadForm.tsx');
   it('is the target of the hero and example links', () => {
     expect(src).toContain('id="konsultacija"');
     expect(src).toContain('buildLeadFormData');
+  });
+  it('tags the lead with the page that sent it, the home page by default', () => {
+    expect(src).toContain('source = HOME_LEAD_SOURCE');
+    expect(src).toContain("eventName = 'home_lead_form'");
+    expect(src).toContain('trackFormSubmission(eventName, { form_source: source })');
     expect(src).not.toMatch(/INTERESTS|lead-interest|lead-company/);
   });
   it('tells the visitor when a whitespace-only problem or e-mail cannot be sent', () => {
@@ -24,6 +29,31 @@ describe('HeroSection', () => {
     expect(src).toContain('href="#konsultacija"');
     expect(src).toContain('HERO_LINES[0]');
     expect(src).not.toMatch(/Kleen1|AI automatizācija uzņēmumiem/);
+  });
+  it('has one primary button, the works link is quiet text, and the first screen carries a risk line and proof', () => {
+    expect(src.match(/className="btn /g) ?? []).toHaveLength(1);
+    expect(src).not.toContain('btn btn-line');
+    expect(src).toMatch(/<Link to="\/portfolio"[\s\S]*?className="link"/);
+    expect(src).toContain('HERO.reassurance');
+    expect(src).toContain('HERO.proofLabel');
+    expect(src).toContain('HERO.proof');
+  });
+  it('balances the proof line so no client name is left alone on its last line', () => {
+    expect(src).toMatch(/text-balance[^"]*">\s*\{HERO\.proofLabel\}/);
+  });
+});
+
+describe('HomeFinalCta', () => {
+  const src = read('src/components/HomeFinalCta.tsx');
+  it('repeats the hero promise and the same button on an ink band', () => {
+    expect(src).toContain('HERO.title');
+    expect(src).toContain('HERO.primaryCta');
+    expect(src).toContain('HERO.reassurance');
+    expect(src).toContain('href="#konsultacija"');
+    expect(src).toContain('band-ink');
+    expect(src).toContain("trackCTAClick('aprakstit_problemu', 'final_cta')");
+    expect(src.match(/className="btn /g) ?? []).toHaveLength(1);
+    expect(src).not.toMatch(/font-bold|font-semibold|text-center|shadow|gradient/);
   });
 });
 
@@ -60,11 +90,11 @@ describe('HomeServices (examples)', () => {
 
 describe('home page order', () => {
   const src = read('src/pages/Index.tsx');
-  const order = [...src.matchAll(/<(Hero|Home)(\w*) \/>/g)].map((m) => m[1] + m[2]);
-  it('is hero, problems, steps, form, examples, then the kept sections', () => {
+  const order = [...src.matchAll(/<(Hero|Home|Lead)(\w*) \/>/g)].map((m) => m[1] + m[2]);
+  it('is hero, problems, steps, form, examples, the kept sections, and the closing call to action', () => {
     expect(order).toEqual([
-      'HeroSection', 'HomeProblems', 'HomeProcess', 'HomeLeadForm', 'HomeServices',
-      'HomeBlueprint', 'HomeCases', 'HomeWhy', 'HomeIndustries', 'HomeClients', 'HomeFAQ',
+      'HeroSection', 'HomeProblems', 'HomeProcess', 'LeadForm', 'HomeServices',
+      'HomeBlueprint', 'HomeCases', 'HomeWhy', 'HomeIndustries', 'HomeClients', 'HomeFAQ', 'HomeFinalCta',
     ]);
   });
 });

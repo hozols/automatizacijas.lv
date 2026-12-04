@@ -4,7 +4,10 @@ import { searchTitle, trimDescription } from '@/lib/seo';
 import { useParams, Link } from 'react-router-dom';
 import PageTransition from '@/components/PageTransition';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { PageShell, Breadcrumbs, Section, RuledList, CtaBand } from '@/components/page';
+import { blogTranslations } from '@/contexts/blogTranslations';
+import { PageShell, Breadcrumbs, Section, RuledList, Faq } from '@/components/page';
+import OfferCard from '@/components/OfferCard';
+import LeadForm from '@/components/LeadForm';
 
 const relatedLinks: Record<string, { label: string; path: string }[]> = {
   'ka-ai-transforme-biznesa-procesus': [
@@ -445,13 +448,15 @@ const formatDate = (iso: string) => {
   return `${year}. gada ${day}. ${months[month - 1]}`;
 };
 
-// Render content with markdown-like support: ## and ### headings, "- " lists, **bold** and [links](path)
-const renderContent = (content: string) => {
+// Render content with markdown-like support: ## and ### headings, "- " lists, **bold** and [links](path).
+// The free-proposal card goes in before the third "## " heading, where most readers still are.
+const renderContent = (content: string, slug: string) => {
   const lines = content.split('\n');
   const elements: React.ReactNode[] = [];
   let currentParagraph: string[] = [];
   let currentList: string[] = [];
   let key = 0;
+  let h2Count = 0;
 
   const renderInlineFormatting = (text: string): React.ReactNode[] => {
     // one capturing group only: inner groups would leak the link text and URL into the output as extra parts
@@ -459,9 +464,22 @@ const renderContent = (content: string) => {
     return parts.map((part, i) => {
       if (!part) return null;
       if (part.startsWith('**') && part.endsWith('**')) {
+        const bold = part.slice(2, -2);
+        // "Claude (claude.ai)." names a site: readers click the domain, so it is a link
+        const site = bold.match(/^(.*\()((?:[a-z0-9-]+\.)+[a-z]{2,})(\).*)$/);
         return (
           <strong key={i} className="font-medium">
-            {part.slice(2, -2)}
+            {site ? (
+              <>
+                {site[1]}
+                <a href={`https://${site[2]}`} className="link" target="_blank" rel="noopener noreferrer">
+                  {site[2]}
+                </a>
+                {site[3]}
+              </>
+            ) : (
+              bold
+            )}
           </strong>
         );
       }
@@ -515,7 +533,41 @@ const renderContent = (content: string) => {
     flushList();
   };
 
-  for (const line of lines) {
+  /* The "Biežāk uzdotie jautājumi" section up to the next "## ": each "### " question with the lines under it. */
+  const renderFaq = (faqLines: string[]) => {
+    const items: { question: string; answer: React.ReactNode }[] = [];
+    let question = '';
+    let paragraphs: string[][] = [[]];
+    const push = () => {
+      if (!question) return;
+      items.push({
+        question,
+        answer: paragraphs
+          .filter((lines) => lines.length > 0)
+          .map((lines, i) => (
+            <p key={i} className="m-0 mt-3 first:mt-0">
+              {renderInlineFormatting(lines.join(' '))}
+            </p>
+          )),
+      });
+    };
+    for (const line of faqLines) {
+      if (line.startsWith('### ')) {
+        push();
+        question = line.slice(4);
+        paragraphs = [[]];
+      } else if (line.trim() === '') {
+        paragraphs.push([]);
+      } else {
+        paragraphs[paragraphs.length - 1].push(line);
+      }
+    }
+    push();
+    return <Faq key={key++} items={items} />;
+  };
+
+  for (let n = 0; n < lines.length; n++) {
+    const line = lines[n];
     if (line.startsWith('### ')) {
       flush();
       elements.push(
@@ -525,11 +577,24 @@ const renderContent = (content: string) => {
       );
     } else if (line.startsWith('## ')) {
       flush();
+      h2Count++;
+      if (h2Count === 3) elements.push(<OfferCard key={key++} slug={slug} />);
+      const text = line.slice(3);
+      const id = text.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9āčēģīķļņšūž-]/g, '');
+      // readers click headings; a heading links to itself, like the table of contents does
       elements.push(
-        <h2 key={key++} className="display-3 mt-14 mb-5 first:mt-0" id={line.slice(3).toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9āčēģīķļņšūž-]/g, '')}>
-          {line.slice(3)}
+        <h2 key={key++} className="display-3 mt-14 mb-5 first:mt-0" id={id}>
+          <a href={`#${id}`} className="text-current no-underline">
+            {text}
+          </a>
         </h2>
       );
+      if (text === 'Biežāk uzdotie jautājumi') {
+        let end = n + 1;
+        while (end < lines.length && !lines[end].startsWith('## ')) end++;
+        elements.push(renderFaq(lines.slice(n + 1, end)));
+        n = end - 1;
+      }
     } else if (line.startsWith('- ')) {
       flushParagraph();
       currentList.push(line.slice(2));
@@ -561,6 +626,8 @@ const generateTOC = (content: string) => {
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const { t } = useLanguage();
+  /* post text comes from the blog bundle, site strings from the language context */
+  const tb = (key: string): string => blogTranslations[key] ?? t(key);
   const post = slug ? blogPostData[slug] : null;
   /* The translation carries a leading arrow; link text has none. */
   const backLabel = t('blog.back').replace(/^←\s*/, '');
@@ -582,10 +649,10 @@ const BlogPost = () => {
     );
   }
 
-  const content = t(post.contentKey);
+  const content = tb(post.contentKey);
   const toc = generateTOC(content);
-  const metaTitle = searchTitle(post.metaTitle ?? t(post.titleKey));
-  const metaDescription = trimDescription(t(post.excerptKey));
+  const metaTitle = searchTitle(post.metaTitle ?? tb(post.titleKey));
+  const metaDescription = trimDescription(tb(post.excerptKey));
   const author = post.author || 'automatizacijas.lv';
   const authorRole = post.authorRole || 'AI automatizācijas eksperts';
 
@@ -633,8 +700,8 @@ const BlogPost = () => {
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",
           "@type": "BlogPosting",
-          "headline": t(post.titleKey),
-          "description": t(post.excerptKey),
+          "headline": tb(post.titleKey),
+          "description": tb(post.excerptKey),
           "image": {
             "@type": "ImageObject",
             "url": "https://automatizacijas.lv/og-image.jpg",
@@ -672,7 +739,7 @@ const BlogPost = () => {
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Sākums", "item": "https://automatizacijas.lv/" },
             { "@type": "ListItem", "position": 2, "name": "Blogs", "item": "https://automatizacijas.lv/blog" },
-            { "@type": "ListItem", "position": 3, "name": t(post.titleKey), "item": `https://automatizacijas.lv/blog/${slug}` }
+            { "@type": "ListItem", "position": 3, "name": tb(post.titleKey), "item": `https://automatizacijas.lv/blog/${slug}` }
           ]
         })}</script>
         {faqItems.length > 0 && (
@@ -692,13 +759,13 @@ const BlogPost = () => {
           items={[
             { label: 'Sākums', to: '/' },
             { label: 'Blogs', to: '/blog' },
-            { label: t(post.titleKey) },
+            { label: tb(post.titleKey) },
           ]}
         />
 
         <article>
           <header className="wrap pt-8 pb-10 lg:pt-12 lg:pb-14">
-            <h1 className="display-1 m-0 max-w-[16em]">{t(post.titleKey)}</h1>
+            <h1 className="display-1 m-0 max-w-[16em]">{tb(post.titleKey)}</h1>
             <p className="mt-6 lg:mt-8 mb-0 max-w-[42em] text-muted-foreground">
               <span className="font-medium text-foreground">{author}</span>, {authorRole}.{' '}
               <time dateTime={post.date}>{formatDate(post.date)}</time>, lasīšanas laiks {post.readTime}.
@@ -728,7 +795,7 @@ const BlogPost = () => {
               )}
 
               <div className="min-w-0 lg:col-span-8 lg:col-start-5">
-                <div className="max-w-[42em] text-lg leading-relaxed">{renderContent(content)}</div>
+                <div className="max-w-[42em] text-lg leading-relaxed">{renderContent(content, slug ?? '')}</div>
                 <p className="mt-12 mb-0 pt-6 max-w-[42em] border-t border-border">
                   <Link to="/blog" className="link">
                     {backLabel}
@@ -746,11 +813,7 @@ const BlogPost = () => {
           </Section>
         )}
 
-        <CtaBand
-          title="Vēlaties automatizēt šo procesu?"
-          text="Pieteikties bezmaksas konsultācijai un uzziniet, kā AI var palīdzēt jūsu uzņēmumam."
-          primary={{ to: '/contact', label: 'Pieteikties bezmaksas konsultācijai' }}
-        />
+        <LeadForm source={`Blogs: ${slug}`} eventName="blog_lead_form" />
       </PageShell>
     </PageTransition>
   );

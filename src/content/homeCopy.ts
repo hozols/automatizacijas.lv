@@ -10,6 +10,9 @@ export const HERO = {
   lede: 'Viens process, kas jūsu komandai atņem visvairāk laika. Mēs uzbūvējam rīku, platformu vai analīzi, kas to novērš.',
   primaryCta: 'Aprakstīt problēmu',
   secondaryCta: 'Paveiktie darbi',
+  reassurance: 'Konsultācija ir bezmaksas un bez saistībām.',
+  proofLabel: 'Strādājam ar',
+  proof: ['BN Darbi', 'Rīga Prints', 'Kleen1', 'Energygarden'],
 } as const;
 
 export const PROBLEMS = {
@@ -41,7 +44,7 @@ export const STEPS = {
 export const FORM = {
   label: 'Konsultācija',
   title: 'Kas jūsu uzņēmumā ēd visvairāk laika?',
-  text: 'Pietiek ar vienu teikumu. Atbildēsim 24 stundu laikā un pateiksim, kas tam der.',
+  text: 'Pietiek ar vienu teikumu. 24 stundu laikā atsūtīsim piedāvājumu: ko uzbūvētu un par cik. Bez maksas un bez saistībām.',
   problemLabel: 'Kas jums traucē?',
   problemPlaceholder: 'Piemēram, rēķinus katru dienu ievadām ar roku',
   emailLabel: 'E-pasts',
@@ -53,6 +56,13 @@ export const FORM = {
     'Pieteikums netika nosūtīts. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz vai rakstiet uz info@automatizacijas.lv.',
   successTitle: 'Pieteikums saņemts',
   invalidText: 'Aprakstiet problēmu un norādiet e-pastu.',
+} as const;
+
+/* The free proposal, offered inside blog posts; the form text above makes the same promise. */
+export const OFFER = {
+  label: 'Bezmaksas piedāvājums',
+  text: 'Aprakstiet, kas jūsu uzņēmumā prasa visvairāk laika. 24 stundu laikā atsūtīsim, ko uzbūvētu un par cik. Bez maksas un bez saistībām.',
+  cta: 'Aprakstīt problēmu',
 } as const;
 
 export const EXAMPLES = {

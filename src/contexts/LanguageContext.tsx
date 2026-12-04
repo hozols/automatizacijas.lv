@@ -1,5 +1,4 @@
 import React, { createContext, useContext, ReactNode } from 'react';
-import { blogTranslations } from './blogTranslations';
 
 export type Language = 'lv';
 
@@ -221,7 +220,7 @@ const translations = {
     'blog.subtitle': 'Raksti, padomi un ieskati par AI tehnoloģijām, automatizāciju un digitālo transformāciju',
     'blog.read_more': 'Lasīt vairāk',
     'blog.back': '← Atpakaļ uz blogu',
-    // Blog post content is in blogTranslations.ts and blogTranslationsPart2.ts
+    // Blog post text lives in blogTranslations.ts and is imported only by the blog pages, so it never loads elsewhere
   }
 };
 
@@ -231,7 +230,7 @@ interface LanguageProviderProps {
 
 export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
   const t = (key: string): string => {
-    return translations.lv[key] || blogTranslations[key] || key;
+    return translations.lv[key] || key;
   };
 
   return (

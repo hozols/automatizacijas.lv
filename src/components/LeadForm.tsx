@@ -2,11 +2,18 @@ import React, { useState } from 'react';
 import { trackFormSubmission } from '@/lib/analytics';
 import { browserAttribution } from '@/lib/attribution';
 import { FORM } from '@/content/homeCopy';
-import { LEAD_FORM_ENDPOINT, buildLeadFormData, isLeadSendable, thanksText } from '@/lib/leadForm';
+import { HOME_LEAD_SOURCE, LEAD_FORM_ENDPOINT, buildLeadFormData, isLeadSendable, thanksText } from '@/lib/leadForm';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error' | 'invalid';
 
-const HomeLeadForm = () => {
+interface LeadFormProps {
+  /* goes out as form_source so the inbox says which page sent the lead; the home page is the default */
+  source?: string;
+  /* GA4 form_submission name */
+  eventName?: string;
+}
+
+const LeadForm = ({ source = HOME_LEAD_SOURCE, eventName = 'home_lead_form' }: LeadFormProps) => {
   const [formData, setFormData] = useState({ problem: '', email: '', name: '' });
   const [status, setStatus] = useState<Status>('idle');
 
@@ -30,6 +37,7 @@ const HomeLeadForm = () => {
       pageUrl: window.location.href,
       landingPage: attribution.landing_page,
       trafficSource: `${attribution.source} / ${attribution.medium}`,
+      source,
     });
 
     try {
@@ -39,7 +47,7 @@ const HomeLeadForm = () => {
         headers: { Accept: 'application/json' },
       });
       if (!response.ok) throw new Error(`Form submission failed: ${response.status}`);
-      trackFormSubmission('home_lead_form');
+      trackFormSubmission(eventName, { form_source: source });
       setStatus('sent');
     } catch (error) {
       console.error('Lead form submission error:', error);
@@ -152,4 +160,4 @@ const HomeLeadForm = () => {
   );
 };
 
-export default HomeLeadForm;
+export default LeadForm;

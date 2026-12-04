@@ -1,6 +1,7 @@
-/* Payload and guards for the home lead form, kept apart from the component so they can be tested. */
+/* Payload and guards for the lead form, kept apart from the component so they can be tested. */
 
 export const LEAD_FORM_ENDPOINT = 'https://formspree.io/f/xjgnzaoa';
+export const HOME_LEAD_SOURCE = 'Sākumlapas forma';
 
 export interface LeadValues {
   problem: string;
@@ -12,6 +13,8 @@ export interface LeadContext {
   pageUrl: string;
   landingPage: string;
   trafficSource: string;
+  /* which page's form sent it, e.g. "Sākumlapas forma" or "Blogs: n8n-latviski" */
+  source: string;
 }
 
 export function buildLeadFormData(values: LeadValues, ctx: LeadContext): FormData {
@@ -19,8 +22,8 @@ export function buildLeadFormData(values: LeadValues, ctx: LeadContext): FormDat
   body.append('problem', values.problem.trim());
   body.append('email', values.email.trim());
   if (values.name.trim()) body.append('name', values.name.trim());
-  body.append('_subject', 'Konsultācijas pieteikums no sākumlapas');
-  body.append('form_source', 'Sākumlapas forma');
+  body.append('_subject', `Konsultācijas pieteikums: ${ctx.source}`);
+  body.append('form_source', ctx.source);
   body.append('page_url', ctx.pageUrl);
   body.append('landing_page', ctx.landingPage);
   body.append('traffic_source', ctx.trafficSource);
