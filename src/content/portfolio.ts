@@ -33,7 +33,10 @@ export interface SiteProject extends ProjectBase {
   url: string;
 }
 
-export type AutomationProject = ProjectBase;
+export interface AutomationProject extends ProjectBase {
+  /* the anchor on /portfolio, so a case card on the home page can point at its entry */
+  id: string;
+}
 
 export const imagePath = (image: ProjectImage, size: 'small' | 'full'): string =>
   `/portfolio/${image.slug}-${size === 'small' ? 800 : image.full}.webp`;
@@ -190,6 +193,7 @@ export const ALSO_SITES: { client: string; title: string; url: string }[] = [
 
 export const AUTOMATIONS: AutomationProject[] = [
   {
+    id: 'kleen1',
     client: 'Kleen1',
     year: '2024',
     category: 'Automatizācija',
@@ -197,6 +201,7 @@ export const AUTOMATIONS: AutomationProject[] = [
     text: 'Sistēma izveido pielāgotu līgumu katram klientam pēc komentāriem sapulces laikā, izsūta to un ieliek jaunā Google Drive mapē bez cilvēka iesaistes. Process, kas prasīja 20 minūtes, tagad aizņem 3.',
   },
   {
+    id: 'signingclients',
     client: 'Signingclients.com',
     year: '2024',
     category: 'Automatizācija',
@@ -204,6 +209,7 @@ export const AUTOMATIONS: AutomationProject[] = [
     text: 'Sistēma raksta LinkedIn rakstus pēc autora balss un tēmas. No vairāk nekā 50 veidnēm MI pats izvēlas piemērotāko pēc teksta formāta.',
   },
   {
+    id: 'artisan-agency',
     client: 'The Artisan Agency',
     year: '2024',
     category: 'Automatizācija',

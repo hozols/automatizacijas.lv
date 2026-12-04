@@ -113,7 +113,8 @@ const PortfolioShowcase = () => {
               {AUTOMATIONS.map((item) => (
                 <li
                   key={item.client}
-                  className="grid gap-2 border-b border-border py-6 lg:grid-cols-12 lg:gap-12 lg:py-8"
+                  id={item.id}
+                  className="scroll-mt-24 grid gap-2 border-b border-border py-6 lg:grid-cols-12 lg:gap-12 lg:py-8"
                 >
                   <p className="label m-0 text-muted-foreground lg:col-span-4">
                     {item.client} · {item.year}

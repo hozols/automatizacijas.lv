@@ -55,6 +55,17 @@ describe('hero', () => {
   });
 });
 
+describe('hero wordmark', () => {
+  it('shrinks far enough to fit a 390px phone, in every place that sizes it', () => {
+    // the brand is about 8.2em wide and its tracking opens by about 1.3em on scroll: 36px fits 358px
+    expect(css()).not.toContain('clamp(3.5rem, 9vw, 7.25rem)');
+    expect(css().match(/clamp\(2\.25rem, 9vw, 7\.25rem\)/g)).toHaveLength(3);
+  });
+  it('hides the scroll prompt below 1024px with a rule the later .scroll-prompt cannot override', () => {
+    expect(css()).toMatch(/@media \(max-width: 1023px\) \{[\s\S]*?\.hero-prompt\.scroll-prompt \{\s*display: none;/);
+  });
+});
+
 describe('chrome', () => {
   it('has no monogram or chalk and uses mono labels', () => {
     for (const f of ['Header', 'Logo', 'MenuOverlay', 'Footer']) expect(read(`src/components/${f}.tsx`)).not.toMatch(/monogram|band-chalk|display-2/);

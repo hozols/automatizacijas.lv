@@ -123,14 +123,18 @@ const HeroSection = () => {
           <p className="label m-0 text-smoke">{HERO.label}</p>
           <h1 className="display-1 m-0 mt-5 max-w-[14em]">{HERO.title}</h1>
           <p className="m-0 mt-5 max-w-[34em] text-ink-muted">{HERO.lede}</p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
             <a href="#konsultacija" onClick={() => trackCTAClick('aprakstit_problemu', 'hero')} className="btn btn-solid">
               {HERO.primaryCta}
             </a>
-            <Link to="/portfolio" onClick={() => trackCTAClick('skatit_darbus', 'hero')} className="btn btn-line">
+            <Link to="/portfolio" onClick={() => trackCTAClick('skatit_darbus', 'hero')} className="link">
               {HERO.secondaryCta}
             </Link>
           </div>
+          <p className="caption m-0 mt-4 text-ink-muted">{HERO.reassurance}</p>
+          <p className="label m-0 mt-5 text-balance text-smoke">
+            {HERO.proofLabel}: {HERO.proof.join(', ')}
+          </p>
         </div>
 
         <div className="hero-prompt scroll-prompt mono" aria-hidden="true">
