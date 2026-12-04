@@ -124,7 +124,7 @@ const ProcesuAutomatizacija = () => {
                 Ieviešam CRM (Pipedrive, HubSpot, Zoho, Odoo, monday vai to, kas jums jau ir) un pieslēdzam plūsmas:
                 mājaslapas formas un ienākošie e-pasti kļūst par darījumiem, piedāvājums un rēķins top no veidnes,
                 zvans tiek transkribēts un apkopots darījuma kartītē, pārdevējs saņem uzdevumu, kad darījums stāv.
-                Posthaul LogiSales platformā tā strādā ar Apollo, Instantly un CloudTalk.
+                Mūsu būvētajā pārdošanas platformā tā strādā ar Apollo, Instantly un CloudTalk.
               </p>
               <p>
                 Sistēmu salīdzinājums ar 2026. gada cenām un izvēles kritēriji:{' '}

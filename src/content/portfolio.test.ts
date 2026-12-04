@@ -10,7 +10,7 @@ const withImage = [...FEATURED, ...SITES];
 
 describe('portfolio content', () => {
   it('leads with the three tools and platforms, in this order', () => {
-    expect(FEATURED.map((p) => p.image.slug)).toEqual(['solinteg', 'logisales', 'rigaprints']);
+    expect(FEATURED.map((p) => p.image.slug)).toEqual(['solinteg', 'pardosanas-riks', 'rigaprints']);
     for (const p of FEATURED) expect(p.facts).toHaveLength(3);
   });
 

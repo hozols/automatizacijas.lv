@@ -3,7 +3,7 @@
   descriptions of each project; nothing here is measured or promised beyond that.
   Screenshots live in public/portfolio as <slug>-800.webp and <slug>-<full>.webp, 16:10.
   Live sites are re-shot with scripts/capture-portfolio.mjs; the two app screens
-  (logisales, rigaprints) are cropped by hand from the apps' own screenshots.
+  (pardosanas-riks, rigaprints) are cropped by hand from the apps' own screenshots.
 */
 
 export interface ProjectImage {
@@ -93,21 +93,20 @@ export const FEATURED: FeaturedProject[] = [
     },
   },
   {
-    client: 'Posthaul',
+    client: 'B2B pārdošanas komanda',
     year: '2026',
     category: 'AI platforma',
-    title: 'LogiSales: pārdošanas platforma loģistikai',
-    text: 'Platforma loģistikas uzņēmumiem, kas atrod jaunus kravu devējus un ved visu pārdošanas procesu vienuviet: leadi, e-pasta un LinkedIn kampaņas, zvanu ieraksti ar AI kopsavilkumiem un autonomais pārdošanas aģents.',
+    title: 'Automatizēts pārdošanas rīks',
+    text: 'Platforma, kas atrod jaunus klientus un ved visu pārdošanas procesu vienuviet: leadi, e-pasta un LinkedIn kampaņas, zvanu ieraksti ar AI kopsavilkumiem un autonomais pārdošanas aģents.',
     facts: [
       { value: '4', label: 'integrācijas: Apollo, Instantly, CloudTalk, HeyReach' },
       { value: 'AI', label: 'zvanu kopsavilkumi un aģents' },
       { value: 'EN / LV', label: 'saskarne' },
     ],
-    url: 'https://logistics-sales-ai.vercel.app',
     image: {
-      slug: 'logisales',
+      slug: 'pardosanas-riks',
       full: 1440,
-      alt: 'LogiSales panelis: leadu skaits, aktīvās kampaņas, konversija un pārdošanas piltuve pa posmiem',
+      alt: 'Pārdošanas rīka panelis: leadu skaits, aktīvās kampaņas, konversija un pārdošanas piltuve pa posmiem',
     },
   },
   {
