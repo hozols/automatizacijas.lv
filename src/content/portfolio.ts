@@ -92,6 +92,7 @@ export const FEATURED: FeaturedProject[] = [
       alt: 'Solinteg displeja 3D skats: trīs ēkas ar saules enerģijas plūsmām un katras ēkas reāllaika jauda',
     },
   },
+  /* Hidden for now at the owner's request; uncomment to show the entry again.
   {
     client: 'B2B pārdošanas komanda',
     year: '2026',
@@ -109,6 +110,7 @@ export const FEATURED: FeaturedProject[] = [
       alt: 'Pārdošanas rīka panelis: leadu skaits, aktīvās kampaņas, konversija un pārdošanas piltuve pa posmiem',
     },
   },
+  */
   {
     client: 'Rīga Prints',
     year: '2026',
