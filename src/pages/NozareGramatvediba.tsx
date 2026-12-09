@@ -15,7 +15,7 @@ const faqs = [
   },
   {
     question: 'Ar kādām grāmatvedības programmām integrējas AI?',
-    answer: 'Mūsu risinājumi integrējas ar visām populārākajām Latvijā lietotajām grāmatvedības programmām — Tildes Jumis, 1C, Horizon, Zalktis. Tāpat atbalstām starptautiskās platformas kā QuickBooks, Xero un SAP. Integrācija notiek caur API vai failu importu/eksportu.',
+    answer: 'Mūsu risinājumi integrējas ar visām populārākajām Latvijā lietotajām grāmatvedības programmām — Tildes Jumis, Horizon, Zalktis. Tāpat atbalstām starptautiskās platformas kā QuickBooks, Xero un SAP. Integrācija notiek caur API vai failu importu/eksportu.',
   },
   {
     question: 'Cik ilgā laikā atmaksājas ieguldījums AI grāmatvedībā?',
@@ -168,7 +168,6 @@ const NozareGramatvediba = () => {
               columns={2}
               items={[
                 { title: 'Tildes Jumis', desc: 'Pilna integrācija ar rēķinu un atskaišu moduli' },
-                { title: '1C Grāmatvedība', desc: 'Automātisks dokumentu imports un eksports' },
                 { title: 'Horizon ERP', desc: 'Datu sinhronizācija ar ERP sistēmu' },
                 { title: 'VID EDS', desc: 'Deklarāciju sagatavošana un datu pārbaude' },
                 { title: 'Banku sistēmas', desc: 'Automātiska izrakstu importēšana un salīdzināšana' },

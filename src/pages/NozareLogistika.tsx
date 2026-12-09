@@ -11,7 +11,7 @@ const faqs = [
   },
   {
     question: 'Vai AI var integrēties ar mūsu esošo TMS sistēmu?',
-    answer: 'Jā, mūsu AI risinājumi ir izstrādāti ar atvērtu API arhitektūru un integrējas ar populārākajām TMS (Transport Management System) platformām, kā arī ERP sistēmām. Mēs nodrošinām integrāciju ar SAP, Oracle, 1C un citām Latvijā izplatītām sistēmām. Integrācijas process parasti aizņem 2-4 nedēļas, un datu apmaiņa notiek reāllaikā.',
+    answer: 'Jā, mūsu AI risinājumi ir izstrādāti ar atvērtu API arhitektūru un integrējas ar populārākajām TMS (Transport Management System) platformām, kā arī ERP sistēmām. Mēs nodrošinām integrāciju ar SAP, Oracle un citām Latvijā izplatītām sistēmām. Integrācijas process parasti aizņem 2-4 nedēļas, un datu apmaiņa notiek reāllaikā.',
   },
   {
     question: 'Kā AI palīdz ar starptautisko loģistiku un muitas dokumentiem?',

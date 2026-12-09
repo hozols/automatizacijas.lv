@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     question: 'Kādas grāmatvedības sistēmas tiek atbalstītas?',
-    answer: 'Mūsu risinājums integrējas ar visām populārākajām Latvijas grāmatvedības sistēmām — 1C, Tildes Jumis, Horizon, Zalktis, kā arī starptautiskajām platformām. Ja jūsu sistēma nav sarakstā, varam izstrādāt pielāgotu integrāciju pēc individuāla projekta.',
+    answer: 'Mūsu risinājums integrējas ar visām populārākajām Latvijas grāmatvedības sistēmām — Tildes Jumis, Horizon, Zalktis, kā arī starptautiskajām platformām. Ja jūsu sistēma nav sarakstā, varam izstrādāt pielāgotu integrāciju pēc individuāla projekta.',
   },
 ];
 
@@ -192,10 +192,6 @@ const GramatvedibadAutomatizacija = () => {
                 columns={2}
                 items={[
                   {
-                    title: '1C Grāmatvedība',
-                    desc: 'Pilna integrācija ar 1C platformu: automātiska dokumentu importēšana, grāmatojumu veidošana un atskaišu ģenerēšana tieši 1C vidē.',
-                  },
-                  {
                     title: 'Tildes Jumis',
                     desc: 'Savienojums ar Tildes Jumis grāmatvedības un noliktavas moduli. Automātiska rēķinu un maksājumu datu sinhronizācija.',
                   },
@@ -299,7 +295,7 @@ const GramatvedibadAutomatizacija = () => {
                 <Prose>
                   <p>
                     Ieviesām trīs automatizācijas moduļus: AI rēķinu apstrādi ar automātisku grāmatošanu, bankas izrakstu saskaņošanu un
-                    PVN deklarāciju automātisku sagatavošanu. Sistēmu integrējām ar biroja esošo 1C grāmatvedības programmu un VID EDS.
+                    PVN deklarāciju automātisku sagatavošanu. Sistēmu integrējām ar biroja esošo grāmatvedības programmu un VID EDS.
                     Apmācījām AI modeli uz biroja vēsturiskajiem datiem: 18 mēnešu grāmatojumiem un klasifikācijām.
                   </p>
                 </Prose>
