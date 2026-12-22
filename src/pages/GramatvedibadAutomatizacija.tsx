@@ -244,6 +244,13 @@ const GramatvedibadAutomatizacija = () => {
                 </Link>
                 . Darbs sākas ar pusstundas sarunu par jūsu programmu un rēķinu apjomu, pēc tās saņemat fiksētu cenu.
               </p>
+              <p>
+                Vajag tikai vienu e-rēķinu?{' '}
+                <Link to="/pdf-uz-e-rekinu" className="link">
+                  Pārvērtiet PDF par e-rēķinu bez maksas
+                </Link>
+                .
+              </p>
             </Prose>
             <Link to="/contact?offer=e-rekini" className="btn btn-solid mt-8">
               Pieteikt e-rēķinu pieslēgšanu

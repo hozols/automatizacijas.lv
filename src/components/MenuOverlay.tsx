@@ -36,6 +36,7 @@ export const INDUSTRY_ROUTES = [
 ];
 
 export const MORE_ROUTES = [
+  { to: '/pdf-uz-e-rekinu', label: 'PDF uz e-rēķinu (bezmaksas rīks)' },
   { to: '/training', label: 'Apmācības' },
   { to: '/kas-ir-maksligais-intelekts', label: 'Kas ir mākslīgais intelekts' },
   { to: '/privacy', label: 'Privātuma politika' },
