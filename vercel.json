@@ -5,9 +5,9 @@
   "outputDirectory": "dist",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "www.automatizacijas.lv" }],
-      "destination": "https://automatizacijas.lv/:path*",
+      "destination": "https://automatizacijas.lv/$1",
       "permanent": true
     }
   ],
