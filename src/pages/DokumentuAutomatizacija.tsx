@@ -233,6 +233,13 @@ const DokumentuAutomatizacija = () => {
                 </Link>
                 .
               </p>
+              <p>
+                Vajag tikai vienu e-rēķinu?{' '}
+                <Link to="/pdf-uz-e-rekinu" className="link">
+                  Pārvērtiet PDF par e-rēķinu bez maksas
+                </Link>
+                .
+              </p>
             </Prose>
             <Link to="/contact?offer=e-rekini" className="btn btn-solid mt-8">
               Pieteikt e-rēķinu pieslēgšanu

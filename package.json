@@ -16,6 +16,7 @@
     "build:spa": "vite build",
     "prerender": "node scripts/prerender.mjs",
     "check:hydration": "node scripts/check-hydration.mjs",
+    "einvoice:e2e": "node scripts/einvoice-e2e.mjs",
     "app:e2e": "node scripts/app-e2e.mjs",
     "objects:build": "node scripts/objects-build.mjs",
     "objects:render": "node scripts/objects-render.mjs"
@@ -68,6 +69,7 @@
     "js-cookie": "^3.0.5",
     "lucide-react": "^0.462.0",
     "next-themes": "^0.3.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "^18.3.1",
     "react-day-picker": "^8.10.1",
     "react-dom": "^18.3.1",

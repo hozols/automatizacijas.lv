@@ -33,6 +33,7 @@ const GramatvedibadAutomatizacija = lazyPage(() => import("./pages/Gramatvedibad
 const AiPlatformuIzstrade = lazyPage(() => import("./pages/AiPlatformuIzstrade"));
 const DatuAnalize = lazyPage(() => import("./pages/DatuAnalize"));
 const AiDarbinieki = lazyPage(() => import("./pages/AiDarbinieki"));
+const PdfUzERekinu = lazyPage(() => import("./pages/PdfUzERekinu"));
 
 // Industry pages
 const Nozares = lazyPage(() => import("./pages/Nozares"));
@@ -61,6 +62,7 @@ const routeTable: { pattern: RegExp; page: { preload: () => Promise<void> } }[] 
   { pattern: /^\/ai-platformu-izstrade$/, page: AiPlatformuIzstrade },
   { pattern: /^\/datu-analize$/, page: DatuAnalize },
   { pattern: /^\/ai-darbinieki$/, page: AiDarbinieki },
+  { pattern: /^\/pdf-uz-e-rekinu$/, page: PdfUzERekinu },
   { pattern: /^\/nozares$/, page: Nozares },
   { pattern: /^\/nozares\/gramatvediba-un-finanses$/, page: NozareGramatvediba },
   { pattern: /^\/nozares\/e-komercija$/, page: NozareEkomercija },
@@ -108,6 +110,7 @@ const App = () => (
                   <Route path="/ai-platformu-izstrade" element={<AiPlatformuIzstrade />} />
                   <Route path="/datu-analize" element={<DatuAnalize />} />
                   <Route path="/ai-darbinieki" element={<AiDarbinieki />} />
+                  <Route path="/pdf-uz-e-rekinu" element={<PdfUzERekinu />} />
                   {/* Industry pages */}
                   <Route path="/nozares" element={<Nozares />} />
                   <Route path="/nozares/gramatvediba-un-finanses" element={<NozareGramatvediba />} />
