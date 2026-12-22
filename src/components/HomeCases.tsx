@@ -5,9 +5,9 @@ import Reveal from '@/components/motion/Reveal';
 import Counter from '@/components/motion/Counter';
 
 const cases = [
-  { client: 'Kleen1', work: 'Līgumu sagatavošana un izsūtīšana pēc klienta sapulces', from: 20, to: 3, suffix: ' min', note: 'par katru līgumu, bija 20' },
-  { client: 'Signingclients.com', work: 'LinkedIn rakstu sagatavošana pēc autora balss un tēmas', from: 0, to: 50, suffix: '+', note: 'veidnes, no kurām sistēma izvēlas pati' },
-  { client: 'The Artisan Agency', work: 'Jaunu klientu uzņemšana un iknedēļas materiālu piegāde', from: 0, to: 5, suffix: ' h', note: 'nedēļā atpakaļ komandai' },
+  { client: 'Kleen1', href: '/portfolio#kleen1', work: 'Līgumu sagatavošana un izsūtīšana pēc klienta sapulces', from: 20, to: 3, suffix: ' min', note: 'par katru līgumu, bija 20' },
+  { client: 'Signingclients.com', href: '/portfolio#signingclients', work: 'LinkedIn rakstu sagatavošana pēc autora balss un tēmas', from: 0, to: 50, suffix: '+', note: 'veidnes, no kurām sistēma izvēlas pati' },
+  { client: 'The Artisan Agency', href: '/portfolio#artisan-agency', work: 'Jaunu klientu uzņemšana un iknedēļas materiālu piegāde', from: 0, to: 5, suffix: ' h', note: 'nedēļā atpakaļ komandai' },
 ];
 
 const quotes = [
@@ -25,7 +25,7 @@ const quotes = [
   },
 ];
 
-/* The white surface: three flat case cards and two flat testimonial cards. */
+/* The white surface: three flat case cards, each a link to its portfolio entry, and two flat testimonial cards. */
 const HomeCases = () => {
   return (
     <section id="cases" className="band">
@@ -47,13 +47,21 @@ const HomeCases = () => {
 
         <ol className="m-0 mt-10 grid list-none gap-4 p-0 md:grid-cols-3 lg:mt-12">
           {cases.map((item) => (
-            <li key={item.client} className="sheet flex flex-col gap-4">
-              <span className="label text-muted-foreground">{item.client}</span>
-              <span className="display block text-[3.5rem] leading-none lg:text-[4rem]">
-                <Counter from={item.from} to={item.to} suffix={item.suffix} />
-              </span>
-              <span className="caption block text-muted-foreground">{item.note}</span>
-              <span className="display-3 mt-auto block pt-4">{item.work}</span>
+            <li key={item.client}>
+              <Link
+                to={item.href}
+                onClick={() => trackCTAClick(item.client, 'home_cases')}
+                className="service-row sheet flex h-full flex-col gap-4 no-underline text-current"
+              >
+                <span className="label text-muted-foreground">{item.client}</span>
+                <span className="display block text-[3.5rem] leading-none lg:text-[4rem]">
+                  <Counter from={item.from} to={item.to} suffix={item.suffix} />
+                </span>
+                <span className="caption block text-muted-foreground">{item.note}</span>
+                <span className="display-3 mt-auto block pt-4">
+                  <span className="sweep">{item.work}</span>
+                </span>
+              </Link>
             </li>
           ))}
         </ol>

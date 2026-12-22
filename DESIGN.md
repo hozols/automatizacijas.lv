@@ -44,7 +44,7 @@ everything; **JetBrains Mono Variable** for labels.
 | `.display-2` (h2) | clamp(2rem, 3.2vw, 2.5rem) | 400 | -0.01em |
 | `.display-3` (card and row titles) | 1.5rem | 500 | -0.01em |
 | `.display` (big numbers) | inherits | 400 | -0.01em |
-| `.wordmark` (hero floor) | clamp(3.5rem, 9vw, 7.25rem) | 400 | opens on scroll |
+| `.wordmark` (hero floor) | clamp(2.25rem, 9vw, 7.25rem) | 400 | opens on scroll |
 | body | 1rem | 400 | 0 |
 | `.lede` | 1.25rem, graphite | 400 | -0.01em |
 | `.caption` | 0.875rem | 400 | 0.025em |

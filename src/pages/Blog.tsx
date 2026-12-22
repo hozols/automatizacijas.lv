@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import PageTransition from '@/components/PageTransition';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { blogTranslations } from '@/contexts/blogTranslations';
 import { PageShell, Breadcrumbs, PageHero, CtaBand } from '@/components/page';
 
 const blogPosts = [
@@ -261,6 +262,8 @@ const formatDate = (iso: string) => {
 
 const Blog = () => {
   const { t } = useLanguage();
+  /* post text comes from the blog bundle, site strings from the language context */
+  const tb = (key: string): string => blogTranslations[key] ?? t(key);
 
   return (
     <PageTransition>
@@ -331,10 +334,10 @@ const Blog = () => {
                   </p>
                   <div className="lg:col-span-7">
                     <h2 className="display-3 m-0">
-                      <span className="sweep">{t(post.titleKey)}</span>
+                      <span className="sweep">{tb(post.titleKey)}</span>
                     </h2>
                     <p className="mt-3 mb-0 max-w-[40em] text-muted-foreground group-hover:text-foreground transition-colors">
-                      {t(post.excerptKey)}
+                      {tb(post.excerptKey)}
                     </p>
                   </div>
                   <span className="lg:col-span-2 lg:text-right font-medium text-primary underline underline-offset-4 decoration-[1.5px]">
