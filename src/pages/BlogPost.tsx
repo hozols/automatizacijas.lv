@@ -95,6 +95,11 @@ const relatedLinks: Record<string, { label: string; path: string }[]> = {
     { label: 'Grāmatvedības Automatizācija', path: '/gramatvedibas-automatizacija' },
     { label: 'Grāmatvedība un Finanses', path: '/nozares/gramatvediba-un-finanses' },
   ],
+  'e-rekini-latvija': [
+    { label: 'PDF uz e-rēķinu (bezmaksas rīks)', path: '/pdf-uz-e-rekinu' },
+    { label: 'Grāmatvedības automatizācija', path: '/gramatvedibas-automatizacija' },
+    { label: 'Dokumentu automatizācija', path: '/dokumentu-automatizacija' },
+  ],
   'labakie-ai-riki-latvijas-uznemumiem-2026-atjaunots': [
     { label: 'AI Platformu Izstrāde', path: '/ai-platformu-izstrade' },
     { label: 'Procesu Automatizācija', path: '/procesu-automatizacija' },
@@ -109,6 +114,8 @@ interface PostData {
   contentKey: string;
   excerptKey: string;
   date: string;
+  /* set when the text is rewritten; shown to readers and sent as dateModified */
+  updated?: string;
   readTime: string;
   category: string;
   author?: string;
@@ -416,11 +423,12 @@ const blogPostData: Record<string, PostData> = {
   },
   'e-rekini-latvija': {
     titleKey: 'blog.post22.title',
-    metaTitle: 'E-rēķini Latvijā: termiņi 2026 un 2028 un kā automatizēt',
+    metaTitle: 'E-rēķini Latvijā: kas tie ir, termiņi un kā izveidot',
     contentKey: 'blog.post22.content',
     excerptKey: 'blog.post22.excerpt',
     date: '2026-10-20',
-    readTime: '9 min',
+    updated: '2026-12-22',
+    readTime: '10 min',
     category: 'Grāmatvedība',
     author: 'Māris Ozols',
     authorRole: 'AI automatizācijas eksperts',
@@ -690,7 +698,7 @@ const BlogPost = () => {
         <meta property="og:site_name" content="automatizacijas.lv" />
         <meta property="og:locale" content="lv_LV" />
         <meta property="article:published_time" content={post.date} />
-        <meta property="article:modified_time" content={post.date} />
+        <meta property="article:modified_time" content={post.updated ?? post.date} />
         <meta property="article:author" content={author} />
         <meta property="article:section" content={post.category} />
         <meta name="twitter:card" content="summary_large_image" />
@@ -709,7 +717,7 @@ const BlogPost = () => {
             "height": 630
           },
           "datePublished": post.date,
-          "dateModified": post.date,
+          "dateModified": post.updated ?? post.date,
           "author": {
             "@type": "Person",
             "name": author,
@@ -768,7 +776,13 @@ const BlogPost = () => {
             <h1 className="display-1 m-0 max-w-[16em]">{tb(post.titleKey)}</h1>
             <p className="mt-6 lg:mt-8 mb-0 max-w-[42em] text-muted-foreground">
               <span className="font-medium text-foreground">{author}</span>, {authorRole}.{' '}
-              <time dateTime={post.date}>{formatDate(post.date)}</time>, lasīšanas laiks {post.readTime}.
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {post.updated && (
+                <>
+                  , atjaunots <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                </>
+              )}
+              , lasīšanas laiks {post.readTime}.
               Kategorija: {post.category}.
             </p>
           </header>

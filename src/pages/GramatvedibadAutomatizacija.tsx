@@ -236,7 +236,7 @@ const GramatvedibadAutomatizacija = () => {
               <p>
                 Termiņi, kanāli un VID prasības ir aprakstītas rakstā{' '}
                 <Link to="/blog/e-rekini-latvija" className="link">
-                  E-rēķini Latvijā: termiņi 2026 un 2028
+                  E-rēķini Latvijā: termiņi un kā izveidot
                 </Link>
                 . Darbs sākas ar pusstundas sarunu par jūsu programmu un rēķinu apjomu, pēc tās saņemat fiksētu cenu.
               </p>
