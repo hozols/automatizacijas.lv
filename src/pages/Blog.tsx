@@ -76,7 +76,7 @@ const blogPosts = [
     titleKey: 'blog.post22.title',
     excerptKey: 'blog.post22.excerpt',
     date: '2026-10-20',
-    readTime: '9 min',
+    readTime: '10 min',
     category: 'Grāmatvedība',
   },
   {

@@ -6,9 +6,9 @@ import { PageShell, Breadcrumbs, PageHero, Section, Prose, RuledList, Steps, Faq
 import PdfToEInvoice from '@/components/einvoice/PdfToEInvoice';
 
 const URL = 'https://automatizacijas.lv/pdf-uz-e-rekinu';
-const TITLE = 'PDF uz e-rēķinu bez maksas | automatizacijas.lv';
+const TITLE = 'E-rēķina izveide no PDF bez maksas | automatizacijas.lv';
 const DESCRIPTION =
-  'Bezmaksas rīks: ievelciet rēķina PDF, pārbaudiet datus un lejupielādējiet e-rēķinu PEPPOL XML formātā. Bez reģistrācijas, fails paliek jūsu datorā.';
+  'Izveidojiet e-rēķinu no rēķina PDF: ievelciet failu, pārbaudiet datus un lejupielādējiet PEPPOL XML. Bez maksas, bez reģistrācijas, fails paliek jūsu datorā.';
 
 const faqs = [
   {
@@ -28,8 +28,12 @@ const faqs = [
     answer: 'Visbiežāk tāpēc, ka PDF ir skenēts papīrs vai fotogrāfija un teksta tajā nav. Izmantojiet failu, ko saglabājusi rēķinu programma, vai aizpildiet laukus ar roku.',
   },
   {
+    question: 'Vai PDF rēķins ir e-rēķins?',
+    answer: 'Nē. E-rēķins ir XML fails, ko nolasa programma. PDF var izmantot par pamatu: rīks no tā paņem datus un sagatavo XML.',
+  },
+  {
     question: 'Kā e-rēķinu nosūtīt pircējam un VID?',
-    answer: 'Augšupielādējiet XML failu portālā Latvija.gov.lv e-adreses sadaļā: portāls to nosūta pircējam, un kopija nonāk VID. Ja rēķinu pircējam nododat citādi, tā pati XML datne jāaugšupielādē VID EDS e-rēķinu sadaļā.',
+    answer: 'Portālā Latvija.gov.lv atveriet darba vietu Mana Latvija.lv, tajā sadaļu E-rēķini, un augšupielādējiet XML failu. Portāls to nosūta pircējam, un kopija nonāk VID. Ja rēķinu pircējam nododat citādi un e-rēķins ir obligāts, tas pats XML fails piecu darbdienu laikā jāaugšupielādē VID EDS sadaļā E-rēķini.',
   },
   {
     question: 'Ko rīks neprot?',
@@ -91,19 +95,31 @@ const PdfUzERekinu = () => (
     <PageShell>
       <Breadcrumbs items={[{ label: 'Sākums', to: '/' }, { label: 'PDF uz e-rēķinu' }]} />
       <PageHero
-        title="PDF uz e-rēķinu"
+        title="Izveidojiet e-rēķinu no PDF"
         lede="Ievelciet rēķina PDF, pārbaudiet nolasītos datus un lejupielādējiet e-rēķinu PEPPOL XML formātā. Bez maksas un bez reģistrācijas."
       />
       <div className="wrap pb-16 lg:pb-24">
         <PdfToEInvoice />
       </div>
 
-      <Section title="Kā tas strādā" tone="sheet">
+      <Section title="Kā izveidot e-rēķinu no PDF" tone="sheet">
         <Steps
           items={[
             { title: 'Ievelciet PDF', desc: 'Der rēķins, ko saglabājusi grāmatvedības vai rēķinu programma, Word vai Excel. Fails paliek jūsu datorā.' },
             { title: 'Pārbaudiet datus', desc: 'Rīks atrod pārdevēju, pircēju, datumus, rindas un PVN. Ko neatrod vai sajauc, izlabojat turpat. Ja summa atšķiras no PDF, rīks to pasaka.' },
-            { title: 'Lejupielādējiet XML', desc: 'Failu augšupielādējiet Latvija.gov.lv e-adresē vai nododiet savam e-rēķinu operatoram.' },
+            { title: 'Lejupielādējiet XML', desc: 'Failu augšupielādējiet portāla Latvija.gov.lv sadaļā E-rēķini vai nododiet savam e-rēķinu operatoram.' },
+          ]}
+        />
+      </Section>
+
+      <Section title="Kas jānorāda e-rēķinā" intro="Tie paši dati, kas parastā rēķinā, tikai katrs savā laukā. Rīks tos paņem no PDF un parāda, kā trūkst.">
+        <RuledList
+          columns={2}
+          items={[
+            { title: 'Rēķina numurs un datumi', desc: 'Izrakstīšanas datums un apmaksas termiņš.' },
+            { title: 'Pārdevējs un pircējs', desc: 'Nosaukums, reģistrācijas numurs, PVN numurs un adrese.' },
+            { title: 'Rindas', desc: 'Prece vai pakalpojums, daudzums, mērvienība un cena bez PVN.' },
+            { title: 'PVN un summas', desc: 'Likme katrai rindai, PVN summa un summa apmaksai. Ja PVN nav, vajag iemeslu.' },
           ]}
         />
       </Section>
@@ -115,9 +131,9 @@ const PdfUzERekinu = () => (
             tie ir obligāti arī darījumos starp uzņēmumiem. PDF, kas nosūtīts pa e-pastu, nav e-rēķins.
           </p>
           <p>
-            Termiņi, kanāli un VID prasības:{' '}
+            Termiņi, citi izveides veidi un VID prasības:{' '}
             <Link to="/blog/e-rekini-latvija" className="link">
-              E-rēķini Latvijā: termiņi 2026 un 2028
+              E-rēķini Latvijā: kas tie ir, termiņi un kā izveidot
             </Link>
             .
           </p>

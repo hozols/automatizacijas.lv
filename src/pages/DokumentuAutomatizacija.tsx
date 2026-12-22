@@ -229,7 +229,7 @@ const DokumentuAutomatizacija = () => {
               <p>
                 Ko prasa VID un kā to iekļaut esošajā grāmatvedībā:{' '}
                 <Link to="/blog/e-rekini-latvija" className="link">
-                  E-rēķini Latvijā: termiņi 2026 un 2028
+                  E-rēķini Latvijā: termiņi un kā izveidot
                 </Link>
                 .
               </p>

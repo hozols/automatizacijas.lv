@@ -180,6 +180,9 @@ const NozareGramatvediba = () => {
                 <Link to="/gramatvedibas-automatizacija" className="link">grāmatvedības automatizācijas pakalpojumu</Link>{' '}
                 un{' '}
                 <Link to="/dokumentu-automatizacija" className="link">dokumentu automatizācijas risinājumiem</Link>.
+                Par termiņiem un izveidi lasiet rakstā{' '}
+                <Link to="/blog/e-rekini-latvija" className="link">E-rēķini Latvijā</Link>, vienu rēķinu var{' '}
+                <Link to="/pdf-uz-e-rekinu" className="link">pārvērst no PDF par e-rēķinu bez maksas</Link>.
               </p>
             </Prose>
           </Section>
