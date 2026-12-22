@@ -1,7 +1,7 @@
 {
   "framework": "vite",
   "installCommand": "npm ci",
-  "buildCommand": "npm run build",
+  "buildCommand": "vite build && cp dist/index.html dist/app.html",
   "outputDirectory": "dist",
   "rewrites": [
     {
