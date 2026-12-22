@@ -1,7 +1,7 @@
 {
-    "name": "automatizacijas.lv - AI Risinājumi Jūsu Biznesam",
-    "short_name": "AI Automatizācija",
-    "description": "Profesionāli AI automatizācijas risinājumi uzņēmumiem Latvijā",
+    "name": "automatizacijas.lv - IT risinājumi uzņēmumiem",
+    "short_name": "automatizacijas.lv",
+    "description": "IT risinājumi uzņēmumiem Latvijā: pielāgoti biznesa rīki, platformu izstrāde, AI datu analīze, automatizācija un mājaslapas.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#EEF0F2",

@@ -1,30 +1,32 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import PortfolioShowcase from '@/components/PortfolioCarousel';
+import PortfolioShowcase from '@/components/PortfolioShowcase';
 import PageTransition from '@/components/PageTransition';
-import { PageShell, Breadcrumbs, PageHero, Prose, CtaBand } from '@/components/page';
+import { PageShell, Breadcrumbs, PageHero, CtaBand } from '@/components/page';
+import { PORTFOLIO_PAGE } from '@/content/portfolio';
 
 const PortfolioPage = () => {
+  const { meta } = PORTFOLIO_PAGE;
   return (
     <PageTransition>
       <Helmet>
-        <title>Paveiktie AI projekti | automatizacijas.lv</title>
-        <meta name="description" content="Konkrēti AI automatizācijas projekti Latvijas uzņēmumiem: kas bija problēma, ko uzbūvējām, ko tas mainīja."/>
+        <title>{meta.title}</title>
+        <meta name="description" content={meta.description}/>
         <meta name="robots" content="index, follow" />
         <link rel="canonical" href="https://automatizacijas.lv/portfolio" />
         <link rel="alternate" hreflang="lv" href="https://automatizacijas.lv/portfolio" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://automatizacijas.lv/portfolio" />
-        <meta property="og:title" content="Paveiktie AI projekti | automatizacijas.lv" />
-        <meta property="og:description" content="Konkrēti AI automatizācijas projekti Latvijas uzņēmumiem: kas bija problēma, ko uzbūvējām, ko tas mainīja." />
+        <meta property="og:title" content={meta.title} />
+        <meta property="og:description" content={meta.description} />
         <meta property="og:image" content="https://automatizacijas.lv/og-image.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:site_name" content="automatizacijas.lv" />
         <meta property="og:locale" content="lv_LV" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Paveiktie AI projekti" />
-        <meta name="twitter:description" content="Konkrēti AI automatizācijas projekti Latvijas uzņēmumiem: kas bija problēma, ko uzbūvējām, ko tas mainīja." />
+        <meta name="twitter:title" content={meta.twitterTitle} />
+        <meta name="twitter:description" content={meta.description} />
         <meta name="twitter:image" content="https://automatizacijas.lv/og-image.jpg" />
         <script type="application/ld+json">{JSON.stringify({
           "@context": "https://schema.org",
@@ -38,37 +40,14 @@ const PortfolioPage = () => {
       <PageShell>
         <Breadcrumbs items={[{ label: 'Sākums', to: '/' }, { label: 'Projekti' }]} />
 
-        <PageHero
-          vignette="desk-lamp"
-          title="Paveiktie darbi"
-          lede={
-            <>
-              Apskatiet mūsu AI automatizācijas projektus Latvijas un starptautiskajiem uzņēmumiem.
-              No automatizētas līgumu ģenerēšanas līdz inteliģentām klientu apkalpošanas sistēmām,
-              katrs projekts demonstrē reālus rezultātus un izmērāmu biznesa vērtību.
-            </>
-          }
-        >
-          <Prose className="text-muted-foreground">
-            <p>
-              Mūsu <strong className="text-foreground">AI automatizācijas portfelis</strong> ietver projektus dažādās nozarēs: ražošana,
-              enerģētika, grāmatvedība, nekustamie īpašumi, mārketings un klientu apkalpošana. Katrs projekts ir izstrādāts
-              individuāli, ņemot vērā klienta specifiskās vajadzības un biznesa mērķus.
-            </p>
-            <p>
-              Rezultāti runā paši par sevi: mūsu klienti ir sasnieguši līdz pat <strong className="text-foreground">80% procesa paātrināšanu</strong>,
-              ietaupījuši <strong className="text-foreground">60+ stundas</strong> ikdienas darbā un ievērojami uzlabojuši klientu apmierinātību
-              ar inteliģentiem automatizācijas risinājumiem.
-            </p>
-          </Prose>
-        </PageHero>
+        <PageHero vignette="desk-lamp" title="Paveiktie darbi" lede={PORTFOLIO_PAGE.lede} />
 
         <PortfolioShowcase />
 
         <CtaBand
-          title="Vēlaties līdzīgu risinājumu savam uzņēmumam?"
-          primary={{ to: '/contact', label: 'Pieteikties konsultācijai' }}
-          secondary={{ to: '/pricing', label: 'Apskatīt cenas' }}
+          title={PORTFOLIO_PAGE.cta.title}
+          primary={{ to: '/contact', label: PORTFOLIO_PAGE.cta.primary }}
+          secondary={{ to: '/pricing', label: PORTFOLIO_PAGE.cta.secondary }}
         />
       </PageShell>
     </PageTransition>

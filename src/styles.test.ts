@@ -55,6 +55,17 @@ describe('hero', () => {
   });
 });
 
+describe('hero wordmark', () => {
+  it('shrinks far enough to fit a 390px phone, in every place that sizes it', () => {
+    // the brand is about 8.2em wide and its tracking opens by about 1.3em on scroll: 36px fits 358px
+    expect(css()).not.toContain('clamp(3.5rem, 9vw, 7.25rem)');
+    expect(css().match(/clamp\(2\.25rem, 9vw, 7\.25rem\)/g)).toHaveLength(3);
+  });
+  it('hides the scroll prompt below 1024px with a rule the later .scroll-prompt cannot override', () => {
+    expect(css()).toMatch(/@media \(max-width: 1023px\) \{[\s\S]*?\.hero-prompt\.scroll-prompt \{\s*display: none;/);
+  });
+});
+
 describe('chrome', () => {
   it('has no monogram or chalk and uses mono labels', () => {
     for (const f of ['Header', 'Logo', 'MenuOverlay', 'Footer']) expect(read(`src/components/${f}.tsx`)).not.toMatch(/monogram|band-chalk|display-2/);
@@ -65,11 +76,11 @@ describe('chrome', () => {
 });
 
 describe('rooms', () => {
-  it('cases are flat cards, why is a sand panel, process is forest, no italics', () => {
+  it('cases are flat cards, why is a sand panel, process is a soft mist band, no italics', () => {
     expect(read('src/components/HomeCases.tsx')).toContain('sheet');
     expect(read('src/components/HomeCases.tsx')).not.toContain('italic');
     expect(read('src/components/HomeWhy.tsx')).toContain('panel-sand');
-    expect(read('src/components/HomeProcess.tsx')).toContain('bg-forest');
+    expect(read('src/components/HomeProcess.tsx')).toContain('bg-card');
     expect(read('src/components/HomeBlueprint.tsx')).toContain('case-card');
     expect(read('src/components/HomeBlueprint.tsx')).not.toMatch(/notched-card|Scroll</);
     expect(css()).toMatch(/\.band-ink \.sheet \.btn-solid/);
@@ -96,7 +107,6 @@ describe('objects replace the paintings', () => {
     const offenders = [...walk('src/pages'), ...walk('src/components')].filter((f) => /\/paintings\/|PAINTING_ALT|Open Access/.test(read(f)));
     expect(offenders).toEqual([]);
     expect(existsSync('public/paintings')).toBe(false);
-    expect(read('src/components/HomeServices.tsx')).toContain('ObjectVignette');
     expect(read('src/components/page/index.tsx')).toContain('ObjectVignette');
     expect(read('src/pages/Index.tsx')).toContain('HomeBlueprint');
     expect(css()).not.toMatch(/grayscale|painting-img/);

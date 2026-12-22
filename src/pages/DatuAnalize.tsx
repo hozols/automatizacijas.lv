@@ -169,7 +169,7 @@ const DatuAnalize = () => {
                 columns={2}
                 items={[
                   { title: 'CRM sistēmas', desc: 'Salesforce, HubSpot, Pipedrive un citas CRM platformas: klientu dati, darījumu vēsture un pārdošanas pipeline vienā skatā.' },
-                  { title: 'ERP sistēmas', desc: 'SAP, Microsoft Dynamics, 1C un citas ERP: ražošanas, loģistikas un resursu dati integrēti ar analītiku.' },
+                  { title: 'ERP sistēmas', desc: 'SAP, Microsoft Dynamics un citas ERP: ražošanas, loģistikas un resursu dati integrēti ar analītiku.' },
                   { title: 'E-komercijas platformas', desc: 'Shopify, WooCommerce, Magento: pārdošanas dati, klientu uzvedība un produktu veiktspēja reāllaikā.' },
                   { title: 'Grāmatvedības sistēmas', desc: 'Jumis, Horizon, Tildes un citas sistēmas: finanšu dati automātiski integrēti ar biznesa analītiku.' },
                 ]}

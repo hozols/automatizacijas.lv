@@ -5,10 +5,10 @@
 */
 
 export const HERO_LINES: readonly string[] = [
-  'Rēķini apstrādāti.',
-  'Dokumenti sakārtoti.',
-  'Atbildes nosūtītas.',
-  'Līgumi sagatavoti.',
+  'Excel faili ar roku.',
+  'Atskaite gatava.',
+  'Kopēts ar roku.',
+  'Rīks to dara pats.',
 ].map((l) => l.normalize('NFC'));
 
 export type Phase = 'typing' | 'hold' | 'return';

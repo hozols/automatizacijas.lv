@@ -19,7 +19,7 @@ const faqs = [
   },
   {
     question: 'Vai dokumentu automatizācija integrējas ar mūsu grāmatvedības programmu?',
-    answer: 'Jā, mūsu risinājumi integrējas ar populārākajām Latvijā lietotajām sistēmām — 1C, Horizon, Tildes Jumis, kā arī ar starptautiskām platformām. Integrācija nodrošina automātisku datu pārnesi bez manuālas ievades.',
+    answer: 'Jā, mūsu risinājumi integrējas ar populārākajām Latvijā lietotajām sistēmām — Horizon, Tildes Jumis, kā arī ar starptautiskām platformām. Integrācija nodrošina automātisku datu pārnesi bez manuālas ievades.',
   },
   {
     question: 'Kāda ir minimālā dokumentu apjoma prasība?',
@@ -157,7 +157,7 @@ const DokumentuAutomatizacija = () => {
                   },
                   {
                     title: 'Grāmatvedības dokumentu automatizācija',
-                    desc: 'Automātiska dokumentu sagatavošana, klasifikācija un grāmatošana. Sistēma atpazīst dokumentu tipus, piešķir pareizos kontus un sagatavo ierakstus grāmatvedības programmā. Integrācija ar 1C, Horizon un Tildes Jumis.',
+                    desc: 'Automātiska dokumentu sagatavošana, klasifikācija un grāmatošana. Sistēma atpazīst dokumentu tipus, piešķir pareizos kontus un sagatavo ierakstus grāmatvedības programmā. Integrācija ar Horizon un Tildes Jumis.',
                   },
                   {
                     title: 'E-pastu klasifikācija un maršrutēšana',
@@ -206,7 +206,6 @@ const DokumentuAutomatizacija = () => {
             <RuledList
               columns={2}
               items={[
-                { title: '1C Grāmatvedība', desc: 'Automātiska rēķinu un dokumentu importēšana' },
                 { title: 'Horizon', desc: 'Datu sinhronizācija ar ERP sistēmu' },
                 { title: 'Tildes Jumis', desc: 'Grāmatvedības dokumentu automatizācija' },
                 { title: 'E-pasta sistēmas', desc: 'Gmail, Outlook, Exchange integrācija' },

@@ -17,14 +17,14 @@ export const MAIN_ROUTES = [
 ];
 
 export const SERVICE_ROUTES = [
-  { to: '/chatbotu-izstrade', label: 'AI čatboti' },
+  { to: '/ai-platformu-izstrade', label: 'AI platformu izstrāde' },
+  { to: '/datu-analize', label: 'Datu analīze' },
   { to: '/procesu-automatizacija', label: 'Procesu automatizācija' },
   { to: '/dokumentu-automatizacija', label: 'Dokumentu automatizācija' },
   { to: '/gramatvedibas-automatizacija', label: 'Grāmatvedības automatizācija' },
-  { to: '/ai-platformu-izstrade', label: 'AI platformu izstrāde' },
-  { to: '/datu-analize', label: 'Datu analīze' },
-  { to: '/ai-darbinieki', label: 'AI darbinieki' },
   { to: '/majaslapu-izstrade', label: 'Mājaslapu izstrāde' },
+  { to: '/ai-darbinieki', label: 'AI darbinieki' },
+  { to: '/chatbotu-izstrade', label: 'AI čatboti' },
 ];
 
 export const INDUSTRY_ROUTES = [

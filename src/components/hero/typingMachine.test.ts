@@ -70,4 +70,9 @@ describe('typingMachine', () => {
       expect(l.endsWith('.')).toBe(true);
     }
   });
+
+  it('HERO_LINES type a problem, then its result, and fit the paper', () => {
+    expect(HERO_LINES.slice(0, 2)).toEqual(['Excel faili ar roku.', 'Atskaite gatava.']);
+    for (const l of HERO_LINES) expect(l.length).toBeLessThanOrEqual(22);
+  });
 });

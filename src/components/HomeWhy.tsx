@@ -15,20 +15,19 @@ const HomeWhy = () => {
 
         <div className="max-w-[40em] space-y-5 text-[1.0625rem] leading-relaxed lg:col-span-7">
           <p className="m-0">
-            <strong>Mākslīgais intelekts</strong> (MI) strauji maina veidu, kā uzņēmumi Latvijā veic ikdienas
-            biznesa procesus. AI automatizācija ļauj samazināt manuālo darbu, paātrināt lēmumu pieņemšanu un
-            uzlabot klientu apkalpošanas kvalitāti, vienlaikus samazinot izmaksas līdz pat 60%.
+            Daudziem uzņēmumiem Latvijā darbs joprojām notiek Excel failos, e-pastos un programmās, kas savā
+            starpā nesadarbojas. <strong>Mākslīgais intelekts</strong> un mūsdienu izstrādes rīki ļauj uzbūvēt
+            tieši tādu risinājumu, kāds vajadzīgs, nevis pielāgot procesu gatavai programmai.
           </p>
           <p className="m-0">
-            Latvijas uzņēmumi, kas jau izmanto mākslīgo intelektu, ietaupa vidēji{' '}
-            <strong>15-25 stundas nedēļā</strong> katram darbiniekam. Neatkarīgi no uzņēmuma lieluma, vai tas
-            ir neliels e-komercijas veikals vai liela ražošanas kompānija, AI risinājumi var automatizēt
-            atkārtojošos procesus un atbrīvot resursus stratēģiskam darbam.
+            Tas der gan nelielam e-komercijas veikalam, gan ražošanas uzņēmumam: no iekšējā rīka vienam
+            procesam līdz platformai klientiem un darbiniekiem, no atskaitēm līdz datu analīzei, kas parāda,
+            kas uzņēmumā notiek.
           </p>
           <p className="m-0">
-            No AI čatbotiem, kas apkalpo klientus 24/7 latviešu valodā, līdz dokumentu apstrādes
-            automatizācijai un biznesa datu analīzei: <strong>automatizacijas.lv</strong> piedāvā pilnu AI
-            pakalpojumu klāstu, kas pielāgots Latvijas tirgus vajadzībām.
+            <strong>automatizacijas.lv</strong> uzbūvē pielāgotus biznesa rīkus, platformas un AI datu analīzi,
+            un pievieno automatizāciju un mājaslapas tur, kur tās vajag. Sāciet ar problēmu, un kopā izlemsim,
+            kas tai der.
           </p>
         </div>
       </div>
